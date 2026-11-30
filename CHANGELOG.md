@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.38](https://github.com/statnett/image-scanner-operator/compare/v0.16.37...v0.16.38) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** Update kubernetes go packages to v0.37.3 ([#1929](https://github.com/statnett/image-scanner-operator/issues/1929)) ([c587165](https://github.com/statnett/image-scanner-operator/commit/c5871653ef22846e8741460fa713d8eb808d68c7))
+
 ## [0.16.37](https://github.com/statnett/image-scanner-operator/compare/v0.16.36...v0.16.37) (2026-11-23)
 
 
