@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.16.39](https://github.com/statnett/image-scanner-operator/compare/v0.16.38...v0.16.39) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** Update ghcr.io/aquasecurity/trivy docker tag to v0.77.0 ([#1932](https://github.com/statnett/image-scanner-operator/issues/1932)) ([9a54bd6](https://github.com/statnett/image-scanner-operator/commit/9a54bd69bb122ff5849203d4041f1458b8657de9))
+* **deps:** Update k8s.io/utils digest to 229abab ([#1936](https://github.com/statnett/image-scanner-operator/issues/1936)) ([526a0a3](https://github.com/statnett/image-scanner-operator/commit/526a0a3f4942d9333db73377a0e8effc594d93ef))
+* **deps:** Update module github.com/onsi/ginkgo/v2 to v2.35.0 ([#1933](https://github.com/statnett/image-scanner-operator/issues/1933)) ([866105e](https://github.com/statnett/image-scanner-operator/commit/866105e59fca20ef5cd122c55e91fcf1d12d24dd))
+
 ## [0.16.38](https://github.com/statnett/image-scanner-operator/compare/v0.16.37...v0.16.38) (2026-11-30)
 
 
