@@ -12,5 +12,10 @@
       ],
       "semanticCommitType": "fix",
     },
+    {
+      "description": "Don't pin digests in release-please-managed files",
+      "matchFileNames": ["kustomization.yaml"],
+      "pinDigests": false
+    }
   ],
 }
