@@ -14,7 +14,7 @@ permissions:
   contents: read
 jobs:
   trigger:
-    uses: statnett/github-workflows/.github/workflows/codeql.yaml@main
+    uses: statnett/github-workflows/.github/workflows/codeql.yaml@b3ebf41b33b2081ad28b2720700cbbda9b8d2ecd # main
     with:
       language: go
     permissions:
