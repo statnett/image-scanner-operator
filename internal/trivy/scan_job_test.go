@@ -6,7 +6,6 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	corev1 "k8s.io/api/core/v1"
-	"k8s.io/utils/ptr"
 
 	stasv1alpha1 "github.com/statnett/image-scanner-operator/api/stas/v1alpha1"
 )
@@ -33,7 +32,7 @@ var _ = Describe("Scan Job", func() {
 			})
 
 			It("should set severity when minSeverity set", func() {
-				cisSpec.MinSeverity = ptr.To(stasv1alpha1.SeverityMedium)
+				cisSpec.MinSeverity = new(stasv1alpha1.SeverityMedium)
 				container, err := jobBuilder.container(cisSpec)
 				Expect(err).ToNot(HaveOccurred())
 
