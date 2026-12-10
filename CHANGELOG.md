@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.16.40](https://github.com/statnett/image-scanner-operator/compare/v0.16.39...v0.16.40) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** Update kubernetes go packages ([#1943](https://github.com/statnett/image-scanner-operator/issues/1943)) ([f2f715d](https://github.com/statnett/image-scanner-operator/commit/f2f715d84fba35db28bc1715036da9ada92cfa9d))
+* **deps:** Update module github.com/onsi/ginkgo/v2 to v2.36.0 ([#1941](https://github.com/statnett/image-scanner-operator/issues/1941)) ([32bfbfa](https://github.com/statnett/image-scanner-operator/commit/32bfbfa088ca22bcff07a7e33415d71d6f063edc))
+* **deps:** Update module github.com/onsi/gomega to v1.45.0 ([#1942](https://github.com/statnett/image-scanner-operator/issues/1942)) ([ba45ed8](https://github.com/statnett/image-scanner-operator/commit/ba45ed87a4714a836c2831db18fecfa40cccb147))
+
 ## [0.16.39](https://github.com/statnett/image-scanner-operator/compare/v0.16.38...v0.16.39) (2026-12-07)
 
 
