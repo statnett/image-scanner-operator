@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.41](https://github.com/statnett/image-scanner-operator/compare/v0.16.40...v0.16.41) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** Update module github.com/onsi/ginkgo/v2 to v2.37.0 ([#1949](https://github.com/statnett/image-scanner-operator/issues/1949)) ([e0e38cf](https://github.com/statnett/image-scanner-operator/commit/e0e38cf4ae8386dc0b250af3b0fbdddca3d5dc35))
+* **deps:** Update module github.com/statnett/controller-runtime-viper to v0.3.66 ([#1952](https://github.com/statnett/image-scanner-operator/issues/1952)) ([cb68c14](https://github.com/statnett/image-scanner-operator/commit/cb68c146c19a5cefadf3f8c8fe73b0dd7797bed5))
+
 ## [0.16.40](https://github.com/statnett/image-scanner-operator/compare/v0.16.39...v0.16.40) (2026-12-10)
 
 
