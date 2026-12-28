@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.16.42](https://github.com/statnett/image-scanner-operator/compare/v0.16.41...v0.16.42) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** Update module github.com/go-viper/mapstructure/v2 to v2.6.0 ([#1960](https://github.com/statnett/image-scanner-operator/issues/1960)) ([a44b6c4](https://github.com/statnett/image-scanner-operator/commit/a44b6c4594a30fa557d075a7935da4a53631b0ea))
+* **deps:** Update module github.com/onsi/ginkgo/v2 to v2.38.0 ([#1955](https://github.com/statnett/image-scanner-operator/issues/1955)) ([7fbbd22](https://github.com/statnett/image-scanner-operator/commit/7fbbd22c7e995c71c1b3372107945db395e4772e))
+* **deps:** Update module github.com/statnett/controller-runtime-viper to v0.3.67 ([#1962](https://github.com/statnett/image-scanner-operator/issues/1962)) ([62087c2](https://github.com/statnett/image-scanner-operator/commit/62087c2b3e94c75b4b2ed8ad6ed3ef1225c69961))
+
 ## [0.16.41](https://github.com/statnett/image-scanner-operator/compare/v0.16.40...v0.16.41) (2026-12-15)
 
 
