@@ -67,6 +67,8 @@ func (r *ContainerImageScanReconciler) Reconcile(ctx context.Context, req ctrl.R
 			return ctrl.Result{}, staserrors.Ignore(err, apierrors.IsNotFound)
 		}
 
+		log := logf.FromContext(ctx)
+
 		log.Info("ContainerImageScan fetched",
 			"namespace", cis.Namespace,
 			"name", cis.Name,
@@ -75,9 +77,31 @@ func (r *ContainerImageScanReconciler) Reconcile(ctx context.Context, req ctrl.R
 		)
 
 		if r.ReuseScanResults {
+			log.Info("Checking for reusable scan result",
+				"enabled", r.ReuseScanResults,
+				"digest", cis.Spec.Digest,
+			)
+
 			latest, err := r.latestDigestScan(ctx, cis.Spec.Digest)
 			if err != nil {
 				return ctrl.Result{}, err
+			}
+
+			if latest == nil {
+				log.Info("No previous scan found for digest",
+					"digest", cis.Spec.Digest,
+				)
+			} else {
+				log.Info("Found previous scan for digest",
+					"currentCIS", cis.Name,
+					"latestCIS", latest.Name,
+					"latestNamespace", latest.Namespace,
+					"latestLastScanTime", latest.Status.LastScanTime,
+					"latestLastSuccessfulScanTime", latest.Status.LastSuccessfulScanTime,
+					"scanInterval", r.ScanInterval,
+					"age", time.Since(latest.Status.LastSuccessfulScanTime.Time),
+					"willReuse", time.Since(latest.Status.LastSuccessfulScanTime.Time) < r.ScanInterval,
+				)
 			}
 
 			// Copy result of latest digest scan if within scan interval
@@ -104,8 +128,19 @@ func (r *ContainerImageScanReconciler) Reconcile(ctx context.Context, req ctrl.R
 				return ctrl.Result{}, err
 			}
 
+			log.Info("Checking active scan Job limit",
+				"activeJobs", count,
+				"limit", r.ActiveScanJobLimit,
+				"limitReached", count >= r.ActiveScanJobLimit,
+			)
+
 			if count >= r.ActiveScanJobLimit {
 				// Max number of active scan jobs reached. Requeue request with some delay.
+				log.Info("Active scan Job limit reached; requeuing",
+					"activeJobs", count,
+					"limit", r.ActiveScanJobLimit,
+				)
+
 				return ctrl.Result{RequeueAfter: 10 * time.Second}, nil
 			}
 		}
