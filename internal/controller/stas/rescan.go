@@ -40,8 +40,30 @@ func (r *RescanTrigger) Start(ctx context.Context) error {
 				cis := cisList.Items[i]
 
 				lastScanTime := cis.Status.LastScanTime
-				if !lastScanTime.IsZero() && time.Since(lastScanTime.Time) > r.ScanInterval {
+
+				overdue := !lastScanTime.IsZero() &&
+					time.Since(lastScanTime.Time) > r.ScanInterval
+
+				log.Info("Checking ContainerImageScan for rescan",
+					"namespace", cis.Namespace,
+					"name", cis.Name,
+					"lastScanTime", lastScanTime,
+					"scanInterval", r.ScanInterval,
+					"overdue", overdue,
+				)
+
+				if overdue {
+					log.Info("Triggering ContainerImageScan rescan",
+						"namespace", cis.Namespace,
+						"name", cis.Name,
+					)
+
 					r.EventChan <- event.GenericEvent{Object: &cis}
+
+					log.Info("Rescan event delivered to channel",
+						"namespace", cis.Namespace,
+						"name", cis.Name,
+					)
 				}
 			}
 		}

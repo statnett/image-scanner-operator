@@ -48,11 +48,31 @@ type ContainerImageScanReconciler struct {
 // For more details, check Reconcile and its Result here:
 // - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.13.0/pkg/reconcile
 func (r *ContainerImageScanReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+	log := logf.FromContext(ctx)
+
+	log.Info("ContainerImageScan reconciliation started",
+		"namespace", req.Namespace,
+		"name", req.Name,
+	)
+
 	fn := func(c context.Context) (ctrl.Result, error) {
 		cis := &stasv1alpha1.ContainerImageScan{}
 		if err := r.Get(ctx, req.NamespacedName, cis); err != nil {
+			log.Info("Failed to get ContainerImageScan",
+				"namespace", req.Namespace,
+				"name", req.Name,
+				"error", err.Error(),
+			)
+
 			return ctrl.Result{}, staserrors.Ignore(err, apierrors.IsNotFound)
 		}
+
+		log.Info("ContainerImageScan fetched",
+			"namespace", cis.Namespace,
+			"name", cis.Name,
+			"generation", cis.Generation,
+			"lastScanTime", cis.Status.LastScanTime,
+		)
 
 		if r.ReuseScanResults {
 			latest, err := r.latestDigestScan(ctx, cis.Spec.Digest)
