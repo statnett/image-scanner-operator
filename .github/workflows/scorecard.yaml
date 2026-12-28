@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   trigger:
-    uses: statnett/github-workflows/.github/workflows/scorecard.yaml@00fc44be414012773f65e1d519e68fe603894bc3 # main
+    uses: statnett/github-workflows/.github/workflows/scorecard.yaml@9d74fb51f0819bdaa3f991d9f2ea4c6e05b9d8c8 # main
     permissions:
       security-events: write
       id-token: write
