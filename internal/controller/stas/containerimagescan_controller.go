@@ -115,12 +115,6 @@ func (r *ContainerImageScanReconciler) Reconcile(ctx context.Context, req ctrl.R
 				return ctrl.Result{}, err
 			}
 
-			log.Info("Checking active scan Job limit",
-				"activeJobs", count,
-				"limit", r.ActiveScanJobLimit,
-				"limitReached", count >= r.ActiveScanJobLimit,
-			)
-
 			if count >= r.ActiveScanJobLimit {
 				// Max number of active scan jobs reached. Requeue request with some delay.
 				log.Info("Active scan Job limit reached; requeuing",
