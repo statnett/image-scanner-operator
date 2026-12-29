@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.44](https://github.com/statnett/image-scanner-operator/compare/v0.16.43...v0.16.44) (2026-12-29)
+
+
+### Bug Fixes
+
+* Tune logging do debug rescan issues ([#1965](https://github.com/statnett/image-scanner-operator/issues/1965)) ([098b777](https://github.com/statnett/image-scanner-operator/commit/098b777247e6fb56cd3e470046e56a62db5eafba))
+
 ## [0.16.43](https://github.com/statnett/image-scanner-operator/compare/v0.16.42...v0.16.43) (2026-12-28)
 
 
