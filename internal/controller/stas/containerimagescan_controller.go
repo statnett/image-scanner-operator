@@ -48,24 +48,13 @@ type ContainerImageScanReconciler struct {
 // For more details, check Reconcile and its Result here:
 // - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.13.0/pkg/reconcile
 func (r *ContainerImageScanReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-	log := logf.FromContext(ctx)
-
-	log.Info("ContainerImageScan reconciliation started",
-		"namespace", req.Namespace,
-		"name", req.Name,
-	)
-
 	fn := func(c context.Context) (ctrl.Result, error) {
 		cis := &stasv1alpha1.ContainerImageScan{}
 		if err := r.Get(ctx, req.NamespacedName, cis); err != nil {
-			log.Info("Failed to get ContainerImageScan",
-				"namespace", req.Namespace,
-				"name", req.Name,
-				"error", err.Error(),
-			)
-
 			return ctrl.Result{}, staserrors.Ignore(err, apierrors.IsNotFound)
 		}
+
+		log := logf.FromContext(ctx)
 
 		log.Info("ContainerImageScan fetched",
 			"namespace", cis.Namespace,
@@ -75,9 +64,31 @@ func (r *ContainerImageScanReconciler) Reconcile(ctx context.Context, req ctrl.R
 		)
 
 		if r.ReuseScanResults {
+			log.Info("Checking for reusable scan result",
+				"enabled", r.ReuseScanResults,
+				"digest", cis.Spec.Digest,
+			)
+
 			latest, err := r.latestDigestScan(ctx, cis.Spec.Digest)
 			if err != nil {
 				return ctrl.Result{}, err
+			}
+
+			if latest == nil {
+				log.Info("No previous scan found for digest",
+					"digest", cis.Spec.Digest,
+				)
+			} else {
+				log.Info("Found previous scan for digest",
+					"currentCIS", cis.Name,
+					"latestCIS", latest.Name,
+					"latestNamespace", latest.Namespace,
+					"latestLastScanTime", latest.Status.LastScanTime,
+					"latestLastSuccessfulScanTime", latest.Status.LastSuccessfulScanTime,
+					"scanInterval", r.ScanInterval,
+					"age", time.Since(latest.Status.LastSuccessfulScanTime.Time),
+					"willReuse", time.Since(latest.Status.LastSuccessfulScanTime.Time) < r.ScanInterval,
+				)
 			}
 
 			// Copy result of latest digest scan if within scan interval
@@ -106,6 +117,11 @@ func (r *ContainerImageScanReconciler) Reconcile(ctx context.Context, req ctrl.R
 
 			if count >= r.ActiveScanJobLimit {
 				// Max number of active scan jobs reached. Requeue request with some delay.
+				log.Info("Active scan Job limit reached; requeuing",
+					"activeJobs", count,
+					"limit", r.ActiveScanJobLimit,
+				)
+
 				return ctrl.Result{RequeueAfter: 10 * time.Second}, nil
 			}
 		}
