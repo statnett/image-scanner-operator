@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.45](https://github.com/statnett/image-scanner-operator/compare/v0.16.44...v0.16.45) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** Update module github.com/onsi/ginkgo/v2 to v2.41.1 ([#1967](https://github.com/statnett/image-scanner-operator/issues/1967)) ([ef2207d](https://github.com/statnett/image-scanner-operator/commit/ef2207d7d7d1a86d6d2218ba557270b2a1fb6eb8))
+
 ## [0.16.44](https://github.com/statnett/image-scanner-operator/compare/v0.16.43...v0.16.44) (2026-12-29)
 
 
